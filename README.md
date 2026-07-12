@@ -2,6 +2,14 @@
 
 > AI 驱动的代码生成平台 - MVP 原型
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-MVP-orange.svg" alt="Status"/>
+  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python"/>
+  <img src="https://img.shields.io/badge/Next.js-14-black.svg" alt="Next.js"/>
+  <img src="https://img.shields.io/badge/LangGraph-State%20Machine-green.svg" alt="LangGraph"/>
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"/>
+</p>
+
 基于 **LangGraph** 状态机的 AI 代码生成平台，支持从需求解析到代码生成的完整流水线。
 
 ## 🏗️ 架构
@@ -19,6 +27,36 @@ Atoms-Demo/
 ├── memory/            # 记忆系统存储
 ├── docs/              # 文档
 └── README.md
+```
+
+### Tech Stack
+
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| **Frontend** | Next.js 14 + TailwindCSS | React SSR/SSG with modern UI |
+| **Backend** | Python + FastAPI | REST API + SSE streaming |
+| **Orchestration** | LangGraph | State machine for code generation pipeline |
+| **Storage** | Local filesystem | Project data persistence |
+| **Memory** | Custom memory layer | Context retention across sessions |
+
+### Architecture Flow (Mermaid)
+
+```mermaid
+flowchart LR
+    UI["Next.js Frontend"] -->|"HTTP/SSE"| API["FastAPI Backend"]
+    API -->|"state transition"| LG["LangGraph State Machine"]
+
+    subgraph LangGraph Pipeline
+        LG -->|"parse"| REQ["Requirement Parser"]
+        REQ -->|"analyze"| PLAN["Planning Node"]
+        PLAN -->|"generate"| CODE["Code Generation Node"]
+        CODE -->|"validate"| VAL["Validation Node"]
+        VAL -->|"store"| STOR["Storage Service"]
+        VAL -->|"iterate"| PLAN
+    end
+
+    STOR -->|"persist"| DATA["Local Data Store"]
+    LG -->|"context"| MEM["Memory Layer"]
 ```
 
 ## 🚀 快速开始
